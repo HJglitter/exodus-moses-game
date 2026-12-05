@@ -32,11 +32,11 @@ addEventListener('pointerdown',()=>MUS.start());addEventListener('keydown',()=>M
 for(const b of document.querySelectorAll('.musBtn'))b.addEventListener('click',e=>{e.stopPropagation();MUS.start();MUS.toggle();paintMus()});
 
 /* ================= 품질 ================= */
-let Q=isTouch?'low':'high';
-try{Q=localStorage.getItem('moses_q')||Q}catch(_){}
+let Q='high';
+try{Q=localStorage.getItem('moses_q2')||Q}catch(_){}
 function paintQ(){for(const b of document.querySelectorAll('#qual button'))b.classList.toggle('on',b.dataset.q===Q)}
 paintQ();
-for(const b of document.querySelectorAll('#qual button'))b.onclick=()=>{Q=b.dataset.q;try{localStorage.setItem('moses_q',Q)}catch(_){}paintQ();applyQuality()};
+for(const b of document.querySelectorAll('#qual button'))b.onclick=()=>{Q=b.dataset.q;try{localStorage.setItem('moses_q2',Q)}catch(_){}paintQ();applyQuality()};
 
 /* ================= 렌더러 ================= */
 const canvas=$('c');
@@ -56,8 +56,8 @@ const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},vig:{value:.9},warm:
  fragmentShader:'uniform sampler2D tDiffuse;uniform float vig,warm;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);vec2 d=vUv-.5;float v=1.-dot(d,d)*vig;c.rgb*=clamp(v,0.,1.);c.r+=warm*.6;c.b-=warm*.5;float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(vec3(l),c.rgb,1.08);c.rgb=(c.rgb-.5)*1.05+.5;gl_FragColor=vec4(clamp(c.rgb,0.,1.),c.a);}'});
 composer.addPass(grade);
 let smaa=null;
-const perf={pr:1,max:1,acc:0,n:0,good:0,fps:60};
-function maxPR(){return Q==='high'?Math.min(devicePixelRatio,1.5):Math.min(devicePixelRatio,1.25)}
+const perf={pr:Math.min(devicePixelRatio,2),max:1,acc:0,n:0,good:0,fps:60};
+function maxPR(){return Q==='high'?Math.min(devicePixelRatio,2):Math.min(devicePixelRatio,1.5)}
 function onResize(){const w=innerWidth,h=innerHeight;perf.max=maxPR();perf.pr=Math.min(perf.pr||1,perf.max);const pr=perf.pr;renderer.setPixelRatio(pr);renderer.setSize(w,h,false);composer.setPixelRatio(pr);composer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(gtao)gtao.setSize(w*pr,h*pr)}
 addEventListener('resize',onResize);
 
@@ -820,6 +820,7 @@ function update(dt){
 }
 renderer.info.autoReset=false;
 function adapt(raw){if(document.hidden)return;perf.acc+=raw;perf.n++;if(perf.acc<1)return;const fps=perf.n/perf.acc;perf.fps=fps;perf.acc=0;perf.n=0;
- if(fps<50&&perf.pr>.7){perf.pr=Math.max(.7,perf.pr-(fps<35?.2:.1));perf.good=0;onResize()}
+ if(fps<45&&perf.pr>1){perf.pr=Math.max(1,perf.pr-.15);perf.good=0;onResize()}
+ else if(fps<30&&perf.pr<=1&&gtao&&gtao.enabled){gtao.enabled=false}
  else if(fps>58&&perf.pr<perf.max){if(++perf.good>=3){perf.pr=Math.min(perf.max,perf.pr+.1);perf.good=0;onResize()}}else perf.good=0}
 function loop(){requestAnimationFrame(loop);const raw=clock.getDelta();const dt=Math.min(raw,.05);adapt(raw);renderer.info.reset();try{update(dt)}catch(e){console.error(e)}if(window.__camO){const o=window.__camO;camera.position.set(...o.p);camera.lookAt(...o.l)}renderer.shadowMap.needsUpdate=true;composer.render()}
