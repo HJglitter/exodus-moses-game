@@ -48,7 +48,8 @@ body.cine #lbT,body.cine #lbB{height:11vh}
 #cNum{font-size:13px;color:#bbb;margin-right:6px}
 #cSkip{position:absolute;right:max(5vw,18px);top:calc(11vh - 58px)}
 /* HUD */
-#hud{z-index:4}
+#hud{z-index:4;pointer-events:none}
+#side,#side *,#mob .mb,#joy{pointer-events:auto}
 #obj{position:absolute;left:22px;top:20px;max-width:min(380px,calc(100vw - 44px));text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.7)}
 #obj .k{font-size:12px;color:var(--gold2);font-weight:700}
 #objT{font-family:"Gowun Batang",serif;font-weight:700;font-size:21px;line-height:1.25;margin:2px 0 4px;color:#fff}
@@ -143,7 +144,7 @@ body.touch #stam{left:auto;right:24px;bottom:200px}
   <p class="lead">야곱의 자손이 종이 된 땅 애굽. 갈대 상자에서 건져져 왕자로 자란 모세가, 고통받는 형제들 곁으로 걸어 나갑니다.</p>
   <div class="row"><button class="btn" id="bStart" disabled>이야기 시작하기</button><button class="btn ghost" id="bSkip" disabled>프롤로그 건너뛰기</button></div>
   <div id="load"><span id="loadT">3D 세계를 불러오는 중...</span><div class="bar"><div id="loadF"></div></div></div>
-  <div id="qual">그래픽 품질 <button data-q="high">높음</button><button data-q="low">보통</button></div>
+  <div id="qual">그래픽 품질 <button data-q="high">높음</button><button data-q="low">보통</button><button class="musBtn" style="margin-left:8px">음악 켜짐 (M)</button></div>
  </div>
 </section>
 
@@ -157,7 +158,7 @@ body.touch #stam{left:auto;right:24px;bottom:200px}
 <section id="hud" class="layer">
  <div id="obj"><div class="k">현재 목표</div><div id="objT"></div><div id="objD"></div>
   <div id="tr">백성 신뢰도<div class="bar"><div id="trF"></div></div><span id="trV">30</span></div></div>
- <div id="side"><button class="mini" id="bVer">말씀 카드 (B)</button><button class="mini" id="bHelp">조작법 (H)</button></div>
+ <div id="side"><button class="mini musBtn" id="bMus">음악 켜짐 (M)</button><button class="mini" id="bVer">말씀 카드 (B)</button><button class="mini" id="bHelp">조작법 (H)</button></div>
  <div id="mapW"><canvas id="map" width="340" height="340"></canvas></div>
  <div id="eye"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="eyeT"></span></div>
  <div id="toasts"></div>
